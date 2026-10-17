@@ -1,0 +1,10 @@
+# 临时与产物（干跑、构建输出）
+tmp/
+dist/
+node_modules/
+.venv/
+# 敏感信息
+.env
+# 日志与系统文件
+*.log
+.DS_Store
