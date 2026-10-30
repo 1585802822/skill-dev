@@ -4,9 +4,11 @@
 
 - 真实使用中验证 cc-agent-setup 子功能全流程（选一个新项目类型走五步生成）
 - 制定并记录多 skill 工作区测试规范（复制部署 → 新开会话 → 触发/不误触发 → 重新覆盖）
-- 新增下一个 skill 时同步更新 README 索引表并按验收流程走一遍
+- move-project-folder 验收收尾：新开会话手动触发 `/move-project-folder` 确认进入流程（README 索引已同步，触发验证后本条目完结）
 - 需要时引入 node 环境（Prettier 格式化 + SKILL.md 自动校验脚本）
 - 在真实 merge 冲突中验证新增的注释与冲突规范效果，按结果调整模板
+- 剩余未登记项目：`_Transfer-Station/test`（skill-dev 旧副本）、`_References/shop-hush`（嵌套项目）暂不登记；`mandarin-drills` 非本体系，不纳入
+- speaking-analysis 的预处理/声纹代码待迁 `src/`（项目侧修正，模板已明确 `scripts/` 只放辅助脚本）
 
 ## 进行中
 
@@ -14,6 +16,9 @@
 
 ## 已完成
 
+- 2026-10-18：cc-agent-setup 新增项目台账与按模板范围检查流程（`references/project-registry.md`）
+- 2026-10-18：登记并更新 skill-dev、speaking-analysis、thesis 到项目台账
+- 2026-10-18：模板与三个已登记项目统一使用目录树 ✓/+ 标记；软件模板明确 `src/` 与 `scripts/` 分工
 - 2026-09-20：明确 skill-dev 为多 skill 权威源工作区，补全 CLAUDE.md / README.md 多 skill 说明
 - 2026-09-20：cc-agent-setup skill 可移植性改进（重命名、去硬编码路径、按需技术栈、自校验脚本、角色泛化）
 - 2026-09-18：CLAUDE.md 瘦身为纯规范（删「日常工作流程」与未来时条目，新增「流程归属」定分工边界）；模板与生成器同构去冗余（骨架删流程节、篇幅 ≤150 行不设下限、附录A 防重复、工具链条件式）

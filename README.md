@@ -6,7 +6,8 @@
 
 | skill | 用途 | 触发方式 | 部署位置 |
 |---|---|---|---|
-| cc-agent-setup | 空目录初始化新项目；已有 CLAUDE.md 整合；按工作流生成个性化 CLAUDE.md | `/cc-agent-setup`（手动） | 个人级 `~/.claude/skills/`，所有项目可用 |
+| cc-agent-setup | 空目录初始化新项目；已有 CLAUDE.md 整合；按工作流生成个性化 CLAUDE.md；项目台账与模板升级检查 | `/cc-agent-setup`（手动） | 个人级 `~/.claude/skills/`，所有项目可用 |
+| move-project-folder | 移动/重命名项目文件夹全流程：会话与记忆迁移（幂等执行器）、分级残留排查、事后补救；附 claude_doctor.py 日常体检 | `/move-project-folder`（手动） | 个人级 `~/.claude/skills/`，所有项目可用 |
 | skill-creator | Anthropic 官方技能制作指南与校验脚本 | 自然语言（制作/校验 skill 时） | 本项目 `.claude/skills/` |
 
 ## 部署方法
@@ -20,11 +21,16 @@
 
 当前在开发的主 skill 为 `cc-agent-setup`，示例目标路径为 `~/.claude/skills/cc-agent-setup/` 或 `./.claude/skills/cc-agent-setup/`，部署前请确认。
 
+`cc-agent-setup` 内置项目台账 `references/project-registry.md`：记录哪些项目使用了本 skill。修改某个模板后，只检查台账中对应模板的项目。台账数据与流程同文件，含个人绝对路径；**分享 skill 前请清空台账数据区**，重新部署时先合并目标端台账数据、再复制。
+
+模板目录树使用 `✓`（已建）/ `+`（项目特有）标记；业务逻辑放 `src/`，`scripts/` 只放构建/部署/运维/数据迁移等辅助脚本。
+
 ## English
 
-skill-dev is the authoring workspace for personal Claude Code skills. Multiple skills and CLAUDE.md governance templates are developed and versioned here, then deployed to other projects. **Always ask before deploying**: copy the whole `<skill-name>/` folder into either `~/.claude/skills/<skill-name>/` (personal, all projects) or the target project's `.claude/skills/<skill-name>/` (project-only), then start a new session. The main skill currently in development is `cc-agent-setup`, triggered with `/cc-agent-setup`.
+skill-dev is the authoring workspace for personal Claude Code skills. Multiple skills and CLAUDE.md governance templates are developed and versioned here, then deployed to other projects. **Always ask before deploying**: copy the whole `<skill-name>/` folder into either `~/.claude/skills/<skill-name>/` (personal, all projects) or the target project's `.claude/skills/<skill-name>/` (project-only), then start a new session. The main skill currently in development is `cc-agent-setup`, triggered with `/cc-agent-setup`. Its project registry (`references/project-registry.md`) records which projects use the skill; when a template changes, only projects using that template are checked. The registry contains personal absolute paths: **clear its data section before sharing the skill**, and merge the destination registry data before redeploying. Template directory trees use `✓` (exists) / `+` (project-specific); business logic belongs in `src/`, while `scripts/` is for build/deploy/ops/data-migration helpers.
 
 | skill | purpose | trigger | deployed at |
 |---|---|---|---|
-| cc-agent-setup | initialize new projects; integrate or generate CLAUDE.md | `/cc-agent-setup` (manual) | personal `~/.claude/skills/` |
+| cc-agent-setup | initialize new projects; integrate or generate CLAUDE.md; project registry & template upgrade checks | `/cc-agent-setup` (manual) | personal `~/.claude/skills/` |
+| move-project-folder | move/rename project folders: session & memory migration (idempotent executor), tiered leftover checks, post-hoc repair; plus claude_doctor.py checkups | `/move-project-folder` (manual) | personal `~/.claude/skills/` |
 | skill-creator | official skill-authoring guide & validators | natural language | project `.claude/skills/` |

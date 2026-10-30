@@ -17,19 +17,33 @@
 
 ## skill 目录结构
 
+**标记说明**：✓ 已建；+ 项目特有；无标记 = 通用落位建议（未建）。
+
 ```
 ├── cc-agent-setup/
-│   ├── SKILL.md
-│   ├── references/
-│   └── templates/
-└── .claude/skills/skill-creator/
+│   ├── SKILL.md          # 双功能入口 ✓
+│   ├── references/       # 生成/整合/台账流程 ✓
+│   ├── scripts/          # 模板校验脚本 ✓
+│   └── templates/        # 4 份规范模板 ✓
+├── move-project-folder/
+│   ├── SKILL.md          # 移动/重命名项目文件夹流程 ✓
+│   └── scripts/          # 幂等执行器 + 体检医生（Python 标准库，uv run）✓
+├── .claude/skills/skill-creator/  # 官方制作指南 ✓
+└── 根目录/
+    ├── CLAUDE.md         # 项目规范 ✓
+    ├── README.md         # 项目门面 ✓
+    ├── TODO.md           # 任务清单 ✓
+    ├── CHANGELOG.md      # 版本记录 ✓
+    ├── .env.example      # 环境变量模板 ✓
+    └── .gitignore        # 忽略规则 ✓
 ```
 
 - 新 skill 落位：放仓库根目录独立文件夹（如 `cc-agent-setup/`）；需要在 skill-dev 内直接触发 `/命令` 的才放 `.claude/skills/`
-- 目录按需生长，不预建空目录（`docs/plans/` 等出现真实需求时再建）
+- 目录按需生长，不预建空目录；创建后在树中加 ✓，项目特有目录加 +
 - 渐进披露：SKILL.md 正文 ≤500 行；长资料移 `references/`，正文只写「何时读哪个文件」
 
-（各目录与文件的具体用途见「项目产物说明」）
+（初始化后：给实际存在的目录/关键文件加 ✓；项目特有目录加 +；不为了填标记而预建目录）
+- 个人级部署副本：`~/.claude/skills/cc-agent-setup/`（不在本仓库内）
 
 ## 依赖与脚本
 
@@ -63,6 +77,7 @@
 - 个人级全局：`~/.claude/skills/<skill-name>/`（Windows：`C:\Users\<用户名>\.claude\skills\`），所有项目可用
 - 项目级：目标项目的 `.claude/skills/<skill-name>/`，仅该项目生效
 - skill 更新后重新部署时同样要先询问，**对任何项目都执行此询问**，不得默认直接复制到全局目录
+- 重新部署 `cc-agent-setup` 前，先合并目标副本 `references/project-registry.md` 的台账数据区，再复制；分享该 skill 前清空数据区（含个人绝对路径）
 
 ## 章节维护
 
@@ -73,10 +88,3 @@
 - skill 的创建与修改：用 `/skill-creator`（本项目 `.claude/skills/skill-creator/`，含结构与校验指引）
 - 项目初始化与 CLAUDE.md 生成/整合：用 `/cc-agent-setup`
 - 本文件只定规范；skill 流程与本规范冲突时，以本规范为准
-
-## 项目产物说明
-
-- `cc-agent-setup/`：主 skill（权威源）——SKILL.md 双功能入口（初始化 / CLAUDE.md 生成）；references/ 存生成工作流（claude-md-guide.md）与整合算法（integration.md）；templates/ 存软件开发类、agent skill 工作区类、浏览器用户脚本类、经济学研究类四份规范模板
-- `.claude/skills/skill-creator/`：收录的 Anthropic 官方技能制作指南（含校验脚本，需 Python）
-- 根目录配套文件：`CLAUDE.md` / `README.md` / `TODO.md` / `CHANGELOG.md` / `.env.example` / `.gitignore`
-- 个人级部署副本：`~/.claude/skills/cc-agent-setup/`（Windows：`C:\Users\<用户名>\.claude\skills\cc-agent-setup\`）

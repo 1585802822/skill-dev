@@ -3,6 +3,7 @@ tmp/
 dist/
 node_modules/
 .venv/
+__pycache__/
 # 敏感信息
 .env
 # 日志与系统文件
