@@ -20,6 +20,9 @@
 **标记说明**：✓ 已建；+ 项目特有；无标记 = 通用落位建议（未建）。
 
 ```
+├── build-knowledge-system/
+│   ├── SKILL.md          # 知识体系搭建与运转引导流程 ✓
+│   └── references/       # 搭建期/运转期方法 + 证据说明 ✓
 ├── cc-agent-setup/
 │   ├── SKILL.md          # 双功能入口 ✓
 │   ├── references/       # 生成/整合/台账流程 ✓
@@ -34,6 +37,7 @@
     ├── README.md         # 项目门面 ✓
     ├── TODO.md           # 任务清单 ✓
     ├── CHANGELOG.md      # 版本记录 ✓
+    ├── docs/             # 计划与研究文档 +（research/ 已建）
     ├── .env.example      # 环境变量模板 ✓
     └── .gitignore        # 忽略规则 ✓
 ```

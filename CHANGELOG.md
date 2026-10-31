@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.12.0] - 2026-10-31
+
+- 新增 build-knowledge-system skill：两阶段（搭建期/运转期）引导流程，覆盖定领域、搭框架、选工具、问题看板、集信息、巩固检索、闭卷输出、季度审计（手动触发）
+- 内置 `references/startup.md`、`operating.md`、`evidence.md`：方法操作细节与证据强度分级
+- 修正原方法论文稿中的讹传：删除学习金字塔百分比、标注费曼引文为 Rota 转述、补齐巩固/检索/修剪/迁移环节
+- `docs/research/knowledge-system-evidence-review.md`：完整的溯源与优化研究报告
+- `.gitignore` 忽略原始截图目录 `搭建知识体系/`、`搭建知识体系2/`
+
 ## [0.11.0] - 2026-10-29
 
 - 新增 move-project-folder skill：移动/重命名项目文件夹全流程（吸收全局 rename-project-folder 并扩展为分级检查清单，手动触发）

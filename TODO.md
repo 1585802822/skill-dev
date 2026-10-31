@@ -9,6 +9,7 @@
 - 在真实 merge 冲突中验证新增的注释与冲突规范效果，按结果调整模板
 - 剩余未登记项目：`_Transfer-Station/test`（skill-dev 旧副本）、`_References/shop-hush`（嵌套项目）暂不登记；`mandarin-drills` 非本体系，不纳入
 - speaking-analysis 的预处理/声纹代码待迁 `src/`（项目侧修正，模板已明确 `scripts/` 只放辅助脚本）
+- build-knowledge-system 验收：新开会话手动触发 `/build-knowledge-system`，用 2~3 句中文确认进入流程；确认后再询问部署目标
 
 ## 进行中
 
@@ -16,6 +17,8 @@
 
 ## 已完成
 
+- 2026-10-31：新增 build-knowledge-system skill（搭建期/运转期双阶段引导，含证据分级与讹误修正）；图片素材目录加入 .gitignore
+- 2026-10-31：build-knowledge-system 部署到 `D:\project\cc-work\.claude\skills\` 项目级试用
 - 2026-10-18：cc-agent-setup 新增项目台账与按模板范围检查流程（`references/project-registry.md`）
 - 2026-10-18：登记并更新 skill-dev、speaking-analysis、thesis 到项目台账
 - 2026-10-18：模板与三个已登记项目统一使用目录树 ✓/+ 标记；软件模板明确 `src/` 与 `scripts/` 分工

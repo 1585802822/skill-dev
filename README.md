@@ -6,6 +6,7 @@
 
 | skill | 用途 | 触发方式 | 部署位置 |
 |---|---|---|---|
+| build-knowledge-system | 引导搭建并运转个人知识体系：定领域、搭框架、选工具，用问题看板、检索巩固、闭卷输出与季度修剪持续迭代；内置证据分级与讹误提示 | `/build-knowledge-system`（手动） | 项目级 `cc-work/.claude/skills/`（试用中） |
 | cc-agent-setup | 空目录初始化新项目；已有 CLAUDE.md 整合；按工作流生成个性化 CLAUDE.md；项目台账与模板升级检查 | `/cc-agent-setup`（手动） | 个人级 `~/.claude/skills/`，所有项目可用 |
 | move-project-folder | 移动/重命名项目文件夹全流程：会话与记忆迁移（幂等执行器）、分级残留排查、事后补救；附 claude_doctor.py 日常体检 | `/move-project-folder`（手动） | 个人级 `~/.claude/skills/`，所有项目可用 |
 | skill-creator | Anthropic 官方技能制作指南与校验脚本 | 自然语言（制作/校验 skill 时） | 本项目 `.claude/skills/` |
@@ -31,6 +32,7 @@ skill-dev is the authoring workspace for personal Claude Code skills. Multiple s
 
 | skill | purpose | trigger | deployed at |
 |---|---|---|---|
+| build-knowledge-system | guide building and operating a personal knowledge system: domain, framework, tools, question board, retrieval practice, closed-book output, quarterly pruning; includes evidence grading and myth warnings | `/build-knowledge-system` (manual) | project-level `cc-work/.claude/skills/` (trial) |
 | cc-agent-setup | initialize new projects; integrate or generate CLAUDE.md; project registry & template upgrade checks | `/cc-agent-setup` (manual) | personal `~/.claude/skills/` |
 | move-project-folder | move/rename project folders: session & memory migration (idempotent executor), tiered leftover checks, post-hoc repair; plus claude_doctor.py checkups | `/move-project-folder` (manual) | personal `~/.claude/skills/` |
 | skill-creator | official skill-authoring guide & validators | natural language | project `.claude/skills/` |
