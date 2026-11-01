@@ -10,6 +10,7 @@
 | cc-agent-setup | 空目录初始化新项目；已有 CLAUDE.md 整合；按工作流生成个性化 CLAUDE.md；项目台账与模板升级检查 | `/cc-agent-setup`（手动） | 个人级 `~/.claude/skills/`，所有项目可用 |
 | move-project-folder | 移动/重命名项目文件夹全流程：会话与记忆迁移（幂等执行器）、分级残留排查、事后补救；附 claude_doctor.py 日常体检 | `/move-project-folder`（手动） | 个人级 `~/.claude/skills/`，所有项目可用 |
 | skill-creator | Anthropic 官方技能制作指南与校验脚本 | 自然语言（制作/校验 skill 时） | 本项目 `.claude/skills/` |
+| learn-fast | 快速学习教练：判型（五类）→多方案快学闭环→写入 Obsidian vault；反馈驱动个性化（每类多方案、确认后切换、偏好档案） | `/learn-fast`（手动） | 个人级 `~/.claude/skills/`，所有项目可用 |
 
 ## 部署方法
 
@@ -36,3 +37,4 @@ skill-dev is the authoring workspace for personal Claude Code skills. Multiple s
 | cc-agent-setup | initialize new projects; integrate or generate CLAUDE.md; project registry & template upgrade checks | `/cc-agent-setup` (manual) | personal `~/.claude/skills/` |
 | move-project-folder | move/rename project folders: session & memory migration (idempotent executor), tiered leftover checks, post-hoc repair; plus claude_doctor.py checkups | `/move-project-folder` (manual) | personal `~/.claude/skills/` |
 | skill-creator | official skill-authoring guide & validators | natural language | project `.claude/skills/` |
+| learn-fast | rapid-learning coach: classify (5 types) → multi-plan learning loop → write to Obsidian vault; feedback-driven personalization (per-type plans, confirm-then-switch, preference profile) | `/learn-fast` (manual) | personal `~/.claude/skills/`, all projects |

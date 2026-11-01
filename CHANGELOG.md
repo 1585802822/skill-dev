@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.0] - 2026-11-01
+
+- 新增 learn-fast skill：手动触发 `/learn-fast`，判型（概念/工具/编程/领域体系/动手技能）后走对应快学流程，讲义/练习/进度写入 Obsidian vault（vault-config.md 配置路径、_学习索引.md 握手、md 兼容子集）
+- 个性化适配：每类多套学习方案，反馈“不适合”时提备选并确认后切换；与学习科学证据冲突的反馈先解释再给折中；偏好与反馈持续记录于 user-profile.md
+- 内置 `references/learning-methods.md`（五类多方案+判型扩展）、`obsidian-rules.md`（写入规则）、`evidence.md`（证据分级+五条讹误）
+- `docs/plans/learn-fast.md`：设计取舍与协同论证记录
+
 ## [0.12.0] - 2026-10-31
 
 - 新增 build-knowledge-system skill：两阶段（搭建期/运转期）引导流程，覆盖定领域、搭框架、选工具、问题看板、集信息、巩固检索、闭卷输出、季度审计（手动触发）
