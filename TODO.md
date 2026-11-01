@@ -17,6 +17,7 @@
 
 ## 已完成
 
+- 2026-11-01：learn-fast 逻辑重构（删除复习/时间盒/强制练习；核心识别按对象；文件按需；术语治理；user-profile 简化）
 - 2026-11-01：新增 learn-fast skill（判型→多方案快学闭环→写入 Obsidian vault；反馈驱动个性化，user-profile.md 档案；手动触发 `/learn-fast`，已部署个人级；待新会话手动触发验收）
 - 2026-10-31：新增 build-knowledge-system skill（搭建期/运转期双阶段引导，含证据分级与讹误修正）；图片素材目录加入 .gitignore
 - 2026-10-31：build-knowledge-system 部署到 `D:\project\cc-work\.claude\skills\` 项目级试用
