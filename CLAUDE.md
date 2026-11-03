@@ -31,6 +31,11 @@
 ├── move-project-folder/
 │   ├── SKILL.md          # 移动/重命名项目文件夹流程 ✓
 │   └── scripts/          # 幂等执行器 + 体检医生（Python 标准库，uv run）✓
+├── skill-feedback/
+│   ├── SKILL.md          # skill 反馈归因与导出流程 ✓
+│   ├── references/       # 归因 / 改动安全 / 会话导出 ✓
+│   ├── scripts/          # 会话定位、截断、导出、校验（Python 标准库，uv run）✓
+│   └── skill-dev-config.md  # 空模板 ✓
 ├── .claude/skills/skill-creator/  # 官方制作指南 ✓
 └── 根目录/
     ├── CLAUDE.md         # 项目规范 ✓

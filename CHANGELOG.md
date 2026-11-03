@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.0] - 2026-11-03
+
+- 新增 skill-feedback skill：手动触发 `/skill-feedback`，把 skill 使用中的质疑就地归因（六类），只提炼有证据的缺陷，给带改动安全审查的优化方案，并导出截止讨论结束的可 resume 会话到 skill-dev
+- 内置 `references/attribution.md`（归因与缺陷判断）、`change-safety.md`（改动分级/影响面/回归/权衡点）、`export.md`（会话定位/截断/导出/校验）
+- 内置 `scripts/session_export.py`：locate / inspect / export / verify 四子命令，支持 `--marker` 定位、`--cut-before` 精确截断、`--rekey`、dry-run 与父链/悬空 tool_use 校验
+- `skill-dev-config.md` 空模板；`docs/plans/skill-feedback.md` 设计记录
+
 ## [0.15.0] - 2026-11-02
 
 - learn-fast 核心判定结构修订（真实失败复盘：组织想法讲义只覆盖表达场景，用户三问直指核心判定机制）：
