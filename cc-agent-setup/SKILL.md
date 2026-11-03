@@ -2,7 +2,7 @@
 name: cc-agent-setup
 description: 项目初始化与 CLAUDE.md 管理规范套件（Project initialization & CLAUDE.md governance toolkit）。主功能：在空目录按规范模板初始化新项目（选模板、复制为 CLAUDE.md、执行【一次性】初始化：生成 README/TODO/CHANGELOG/.gitignore/.env.example、建目录、按技术栈初始化；Git 只读、任务收尾给提交建议）；目录已有 CLAUDE.md 时做整合而非覆盖。子功能：按十维清单工作流生成个性化 CLAUDE.md（临时的或可复用模板，可复用模板沉淀入本 skill）。仅要代码库文档式 CLAUDE.md 请用内置 /init。
 disable-model-invocation: true
-allowed-tools: Read, Write, Edit, Glob, Grep, AskUserQuestion, Bash(git status*), Bash(git diff*), Bash(git log*), Bash(git show*), Bash(mkdir *), Bash(wc *), Bash(npm init*), Bash(npm i *), Bash(npm install *), Bash(uv init*), Bash(uv add *), Bash(uv run *)
+allowed-tools: Read, Write, Edit, Glob, Grep, AskUserQuestion, Bash(git status*), Bash(git diff*), Bash(git log*), Bash(git show*), Bash(sha256sum *), Bash(mkdir *), Bash(wc *), Bash(npm init*), Bash(npm i *), Bash(npm install *), Bash(uv init*), Bash(uv add *), Bash(uv run *)
 ---
 
 项目初始化与 CLAUDE.md 管理规范套件，手动进入（`/cc-agent-setup`）后按用户来意分流。本 skill 文件夹内的路径均相对本文件夹解析（`templates/`、`references/`）。
@@ -18,6 +18,7 @@ allowed-tools: Read, Write, Edit, Glob, Grep, AskUserQuestion, Bash(git status*)
 | 空目录 + 用户要初始化新项目 | 主功能 A（下节） |
 | 目录已有 CLAUDE.md + 用户要引入/整合规范 | 主功能 B —— 先读 `references/integration.md` |
 | 用户要生成/定制 CLAUDE.md（临时或可复用模板） | 子功能 —— 先读 `references/claude-md-guide.md` |
+| 用户要登记/检查/更新/归档已登记项目 | 先读 `references/project-registry.md`，只处理对应模板的项目 |
 | 只要「描述现有代码库」的文档式 CLAUDE.md | 不启动本 skill：说明区别，建议内置 `/init` |
 
 来意不明时先问一句再分流，不猜。
@@ -36,13 +37,22 @@ allowed-tools: Read, Write, Edit, Glob, Grep, AskUserQuestion, Bash(git status*)
    - skill 工作区等非软件类模板**不强制**询问技术栈，需要时再补充。
    - 顺势确认模板默认值（依赖分级、目录结构等）是否照用，按用户答案微调 `CLAUDE.md`。
 5. **执行【一次性】**：逐步执行（Git 写操作除外，见「Git 归属」）；模板要求的确认流程（如安装 `uv` 前的声明确认、删除/安装/联网先确认）照常执行。安装包保存路径**不在本阶段确定**。
-6. **收尾**：删除 `CLAUDE.md` 中的【一次性】章节、填写「项目产物说明」、按模板 Git 规则给出一组提交建议，向用户总结生成了哪些文件与目录。
+6. **收尾**：删除 `CLAUDE.md` 中的【一次性】章节、在目录树中标记实际产物（✓ 已建、+ 项目特有）、按模板 Git 规则给出一组提交建议，向用户总结生成了哪些文件与目录；按 `references/project-registry.md` 的「登记」步骤自动追加一行台账（不询问）。
 
 > **技术栈后续变更**：当 Agent 后续发现项目技术栈发生变化（如改用 `pnpm`、新增 Rust 工具链），应自动读取并更新 `CLAUDE.md` 的相关章节，无需单独触发本 skill。
 
 ## 主功能 B：整合已有 CLAUDE.md
 
-三原则：用户已有内容一字不动；只对齐/补充固定骨架章节；整合报告经用户逐项确认后才写盘。具体算法（特例分流 + 三趟解析/对齐/合并）见 `references/integration.md`，**先读再动手**。
+三原则：用户已有内容一字不动；只对齐/补充固定骨架章节；整合报告经用户逐项确认后才写盘。具体算法（特例分流 + 三趟解析/对齐/合并）见 `references/integration.md`，**先读再动手**。写盘完成后按 `references/project-registry.md` 的「登记」步骤自动追加一行台账（不询问）。
+
+## 项目台账
+
+台账数据与完整流程见 `references/project-registry.md`。**只在以下情况读取并执行**：
+
+- 修改了 `templates/CLAUDE-<类型>.md`；
+- 用户要求登记 / 检查 / 更新 / 归档项目。
+
+执行时只处理台账“模板”列与本次改动一致的项目，不扫描其他模板。初始化/整合完成后的自动登记是固定收尾动作，不属于检查/更新流程。
 
 ## 子功能：生成个性化 CLAUDE.md
 
@@ -56,6 +66,8 @@ allowed-tools: Read, Write, Edit, Glob, Grep, AskUserQuestion, Bash(git status*)
    - 生成后行数验证（≤150 行）+ 自检表逐项报告所选维度落实情况；**生成的 CLAUDE.md 必须包含「交付与部署」章节，且任何交付/部署操作前必须向用户确认目标、步骤与回滚/验证方案**。
    - 可复用路径的自检表额外加一条「占位检查」：确认无项目专属信息残留。
 
+> 子功能走「临时」路径并写盘后，按 `references/project-registry.md` 的「登记」步骤自动登记；「可复用」路径生成的是模板，不登记项目。
+
 ## 模板索引
 
 | 文件（`templates/` 下） | 适用类型 | 特点摘要 |
@@ -67,7 +79,7 @@ allowed-tools: Read, Write, Edit, Glob, Grep, AskUserQuestion, Bash(git status*)
 
 （新类型模板经子功能「可复用」路径生成后在此追加一行）
 
-所有模板统一：Agent 只自动执行只读 git 命令，任务收尾给出提交建议。
+所有模板统一：Agent 只自动执行只读 git 命令，任务收尾给出提交建议；目录树用 ✓ 标记已建、+ 标记项目特有，无标记为通用落位建议；业务逻辑放 `src/`，`scripts/` 只放构建/部署/运维/迁移等辅助脚本。
 
 ## 占位符与初始化检查清单
 
@@ -77,5 +89,6 @@ allowed-tools: Read, Write, Edit, Glob, Grep, AskUserQuestion, Bash(git status*)
   2. 技术栈已按需确认并填入（软件类必填；非软件类未确定时保留占位符）。
   3. 所有 `<!-- TODO: 初始化时填写 -->` 占位符已处理或已确认保留。
   4. 【一次性】章节已执行并删除。
-  5. 「项目产物说明」已填写。
+  5. 目录树已标记实际存在的目录/关键文件（✓/+），且未预建空目录。
+  6. 已按 `references/project-registry.md` 登记到项目台账。
 - 未处理完的占位符禁止删除标记。
