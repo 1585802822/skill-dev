@@ -3,7 +3,7 @@
 ## 待办
 
 - skill-feedback 验收：在任意项目新开会话手动触发 `/skill-feedback`，验证 `locate --marker` 定位、截断点排除导出指令、`export`/`verify` 与 skill-dev resume 流程
-- learn-fast 0.15.0 验收：新开会话手动触发 `/learn-fast`；用「如何组织想法」验证分层核心/场景分支/来源块与边界，用简单对象（如 Git rebase）验证不硬加场景分支、不编边界
+- learn-fast 0.17.0 验收（含 0.15.0 未完成项）：新开会话手动触发 `/learn-fast`；用「如何组织想法」验证生成句核心/分支同链/自编分类验证/主次三行/依据与验证块/旧版保留；用 Git rebase 验证不硬加分支或分类块，用 HTTP/2 验证不强行套动作，用「如何挑选笔记本电脑」验证自编分类标注，用翻译任务验证不进入学习流程；部署前询问个人级/项目级
 - 真实使用中验证 cc-agent-setup 子功能全流程（选一个新项目类型走五步生成）
 - 制定并记录多 skill 工作区测试规范（复制部署 → 新开会话 → 触发/不误触发 → 重新覆盖）
 - move-project-folder 验收收尾：新开会话手动触发 `/move-project-folder` 确认进入流程（README 索引已同步，触发验证后本条目完结）
@@ -19,6 +19,7 @@
 
 ## 已完成
 
+- 2026-11-04：learn-fast 0.17.0 生成性核心/自编分类验证/主次门槛/旧版保留修订（静态校验通过；新会话动态验收待执行）
 - 2026-11-03：新增 skill-feedback skill（就地归因 + 改动安全审查 + 截断导出可 resume 会话到 skill-dev；手动触发 `/skill-feedback`；已部署个人级，待新会话触发验收）
 - 2026-11-01：learn-fast 逻辑重构（删除复习/时间盒/强制练习；核心识别按对象；文件按需；术语治理；user-profile 简化）
 - 2026-11-01：新增 learn-fast skill（判型→多方案快学闭环→写入 Obsidian vault；反馈驱动个性化，user-profile.md 档案；手动触发 `/learn-fast`，已部署个人级；待新会话手动触发验收）

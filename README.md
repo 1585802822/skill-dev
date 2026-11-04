@@ -10,7 +10,7 @@
 | cc-agent-setup | 空目录初始化新项目；已有 CLAUDE.md 整合；按工作流生成个性化 CLAUDE.md；项目台账与模板升级检查 | `/cc-agent-setup`（手动） | 个人级 `~/.claude/skills/`，所有项目可用 |
 | move-project-folder | 移动/重命名项目文件夹全流程：会话与记忆迁移（幂等执行器）、分级残留排查、事后补救；附 claude_doctor.py 日常体检 | `/move-project-folder`（手动） | 个人级 `~/.claude/skills/`，所有项目可用 |
 | skill-creator | Anthropic 官方技能制作指南与校验脚本 | 自然语言（制作/校验 skill 时） | 本项目 `.claude/skills/` |
-| learn-fast | 快速学习教练：从跨派别来源确定对象核心（多用途对象用「上位核心+场景分支」分层），正反验证与边界检查后写入 Obsidian vault；核心讲完即停，其余列进阶方向；不排复习、不设时长、不强制练习 | `/learn-fast`（手动） | 个人级 `~/.claude/skills/`，所有项目可用 |
+| learn-fast | 快速学习教练：从跨派别来源确定对象核心（多用途对象用「上位核心+场景分支」分层），经生成性测试、自编分类验证与边界检查后写入 Obsidian vault；核心讲完即停，其余列进阶方向；不排复习、不设时长、不强制练习；重写讲义默认保留旧版 | `/learn-fast`（手动） | 个人级 `~/.claude/skills/`，所有项目可用 |
 | skill-feedback | 把 skill 使用中的质疑就地归因（用户/上下文/模型/skill/环境/任务不匹配），只提炼有证据的缺陷，给带改动安全审查的优化方案，并把截止讨论结束的可 resume 会话导出到 skill-dev | `/skill-feedback`（手动） | 个人级 `~/.claude/skills/`，所有项目可用 |
 
 ## 部署方法
@@ -38,5 +38,5 @@ skill-dev is the authoring workspace for personal Claude Code skills. Multiple s
 | cc-agent-setup | initialize new projects; integrate or generate CLAUDE.md; project registry & template upgrade checks | `/cc-agent-setup` (manual) | personal `~/.claude/skills/` |
 | move-project-folder | move/rename project folders: session & memory migration (idempotent executor), tiered leftover checks, post-hoc repair; plus claude_doctor.py checkups | `/move-project-folder` (manual) | personal `~/.claude/skills/` |
 | skill-creator | official skill-authoring guide & validators | natural language | project `.claude/skills/` |
-| learn-fast | rapid-learning coach: determine the object's core from sources of different schools (layered as overarching principle + scenario branches for multi-purpose objects), validate and write to Obsidian vault; stop after the core and list advanced topics; no review, no time boxing, no forced practice | `/learn-fast` (manual) | personal `~/.claude/skills/`, all projects |
+| learn-fast | rapid-learning coach: determine the object's core from sources of different schools (layered as overarching principle + scenario branches for multi-purpose objects), apply a generative test and self-invented classification validation, then write to Obsidian vault; stop after the core and list advanced topics; no review, no time boxing, no forced practice; preserve the old handout when rewriting | `/learn-fast` (manual) | personal `~/.claude/skills/`, all projects |
 | skill-feedback | attribute in-context criticism of a skill's output (user/context/model/skill/environment/task mismatch), report only evidence-backed defects, propose changes with a change-safety review, and export a resumable session truncated at the end of the discussion to skill-dev | `/skill-feedback` (manual) | personal `~/.claude/skills/`, all projects |
