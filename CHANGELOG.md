@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.20.0] - 2026-11-22
+
+- writing-preferences 新增语言风格层：`styles/` 下通俗（popular）/ 口语化（casual）/ 科普（popsci）三个风格文件，各含 `style-def`（定义与默认规则包，skill 维护）与 `style-tuning`（个人调权，重新部署时保留）双区
+- 风格为显式叠加层：说「用通俗写」等才加载，不做自动判断；基础偏好表始终全部生效，风格只做增量；有效权重 = clamp(基础权重 + 风格增量 + 全局强度 − 2, 0, 3)
+- 冲突当篇以风格为准并自检标注，同一冲突 ≥3 次才问永久处理；tune 支持风格规则与对基础表的增量（只写 tuning 区，def 区与基础表不动）
+- SKILL.md 新增「风格」节与映射表、apply 加风格识别、show 加风格列表；`references/profile-system.md` 新增 §11 风格机制
+- 全局 `CLAUDE.md` 指针加入 styles/ 读取；README 索引同步；已部署个人级，动态验收待执行
+
 ## [0.19.0] - 2026-11-09
 
 - learn-fast 教学思路改版（理论优先 + 布鲁姆分类内部路由；设计经 3 方案 × 3 评审工作流裁决，计划见 `docs/plans/learn-fast-theory-first.md`）：
@@ -12,6 +20,7 @@
   - 操作型默认给最小任务（第一动作 + 可观察验收），练习.md 退役并入讲义；用户做完拿来按验收标准帮看，不打分
   - description / README / learning-methods / obsidian-rules / evidence 同步；类型表保留为「找理论入口」路由，与四类知识「定教法」分工并各带定位语
   - 退化路径观察点：若实践中判型频繁被跳过/判不准 → 退化为只留四类教法表、深度目标并进生成门一句（已登记 TODO）
+  - 已部署个人级为 `learn-fast-v2`，与旧版 `learn-fast`（0.17.0 生成性核心版）共存供对照试用；部署副本头部 name/description 与命令名随文件夹名适配（静态校验通过，动态验收待执行）
 
 ## [0.18.0] - 2026-11-06
 

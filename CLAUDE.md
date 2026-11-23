@@ -36,6 +36,12 @@
 │   ├── references/       # 归因 / 改动安全 / 会话导出 ✓
 │   ├── scripts/          # 会话定位、截断、导出、校验（Python 标准库，uv run）✓
 │   └── skill-dev-config.md  # 空模板 ✓
+├── writing-preferences/
+│   ├── SKILL.md          # 写作偏好管理流程 ✓
+│   ├── styles/           # 风格文件：通俗/口语化/科普，def+tuning 双区 ✓
+│   ├── profile.template.md  # 空档案模板 ✓
+│   ├── inbox.template.md    # 空收件箱模板 ✓
+│   └── references/       # 字段约束 / 合并 / umani 导入 / 风格机制 / 验收 ✓
 ├── .claude/skills/skill-creator/  # 官方制作指南 ✓
 └── 根目录/
     ├── CLAUDE.md         # 项目规范 ✓
