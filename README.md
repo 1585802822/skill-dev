@@ -12,7 +12,11 @@
 | skill-creator | Anthropic 官方技能制作指南与校验脚本 | 自然语言（制作/校验 skill 时） | 本项目 `.claude/skills/` |
 | learn-fast | 快速学习教练：盘点对象已有的成熟理论并标注共识度，按推断用途选 1 个主理论深讲，配浅理论地图写入 Obsidian vault；按知识类型定讲法、按用途定深度目标与可观察验收；没有成熟理论就明说、只给学习方向；操作型默认给最小任务（第一动作+验收标准），做完可帮看；主理论讲完就停，其余列进阶方向；三道硬门（理论/生成/主次）；不排复习、不设时长、不强制练习；重写讲义默认保留旧版 | `/learn-fast`（手动） | 个人级 `~/.claude/skills/`，所有项目可用 |
 | skill-feedback | 把 skill 使用中的质疑就地归因（用户/上下文/模型/skill/环境/任务不匹配），只提炼有证据的缺陷，给带改动安全审查的优化方案，并把截止讨论结束的可 resume 会话导出到 skill-dev | `/skill-feedback`（手动） | 个人级 `~/.claude/skills/`，所有项目可用 |
+<<<<<<< HEAD
 | writing-preferences | 管理个人中文文档写作偏好（给人看的文档）：把喜欢/讨厌的表达归纳成带权重的“特征+锚点”表，相似项合并、冲突先问、按频率应用；支持记录/归纳/调权/手动应用/查看 | `/writing-preferences`（手动） | 个人级 `~/.claude/skills/`，所有项目可用 |
+=======
+| writing-preferences | 管理个人中文文档写作偏好（给人看的文档）：把喜欢/讨厌的表达归纳成带权重的“特征+锚点”表，相似项合并、冲突先问、按频率应用；支持记录/归纳/调权/手动应用/查看；语言风格层可显式叠加通俗/口语化/科普（基础偏好始终生效，风格只做增量） | `/writing-preferences`（手动） | 个人级 `~/.claude/skills/`，所有项目可用 |
+>>>>>>> writing-preferences
 
 ## 部署方法
 
@@ -41,4 +45,8 @@ skill-dev is the authoring workspace for personal Claude Code skills. Multiple s
 | skill-creator | official skill-authoring guide & validators | natural language | project `.claude/skills/` |
 | learn-fast | theory-first rapid-learning coach: survey the object's mature theories and tag consensus levels, teach one main theory chosen by inferred purpose with a shallow theory map into Obsidian vault; teaching format follows the knowledge type, depth target and observable acceptance follow the purpose; if no theory exists, say so and give direction only; operational objects get a minimal hands-on task (first action + acceptance criteria); stop after the main theory and list the rest as advanced topics; three hard gates; no review, no time boxing, no forced practice; preserve the old handout when rewriting | `/learn-fast` (manual) | personal `~/.claude/skills/`, all projects |
 | skill-feedback | attribute in-context criticism of a skill's output (user/context/model/skill/environment/task mismatch), report only evidence-backed defects, propose changes with a change-safety review, and export a resumable session truncated at the end of the discussion to skill-dev | `/skill-feedback` (manual) | personal `~/.claude/skills/`, all projects |
+<<<<<<< HEAD
 | writing-preferences | manage personal Chinese document writing preferences (human-facing documents): turn liked/disliked samples into a weighted feature+anchor table, merge near-duplicates, surface conflicts, and apply by frequency; record/induct/tune/apply/show | `/writing-preferences` (manual) | personal `~/.claude/skills/`, all projects |
+=======
+| writing-preferences | manage personal Chinese document writing preferences (human-facing documents): turn liked/disliked samples into a weighted feature+anchor table, merge near-duplicates, surface conflicts, apply by frequency; supports record/induct/tune/apply/show; explicit style overlays (popular/casual/pop-science) stack on top of base preferences, which always stay in effect | `/writing-preferences` (manual) | personal `~/.claude/skills/`, all projects |
+>>>>>>> writing-preferences
