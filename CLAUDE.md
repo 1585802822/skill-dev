@@ -1,135 +1,99 @@
 # CLAUDE.md
 
-> **可复用项目规范模板**。使用方法：把本文件复制到新项目根目录，对 Claude 说「按 CLAUDE.md 初始化项目」；或直接在新项目目录敲 `/new-project`（个人级 skill，自动完成复制与初始化）。初始化完成后，Claude 会自动删除【一次性】章节并填写「项目产物说明」。
+> skill-dev 的项目规范，源自 `cc-agent-setup/templates/CLAUDE-skill.md`（权威源在本仓库，通用改进经其「可复用」路径回馈模板库）。本文件只定规范，流程归专门 skill（见「流程归属」）。
 
 ## 项目简介
 
-- 项目名称：（初始化时填写）
-- 一句话目标：（初始化时填写）
-- 技术栈：（Node.js / Python / 两者，初始化时填写）
+- 项目名称：skill-dev
+- 一句话目标：个人 Claude Code skill 的权威源工作区——开发、维护并向各项目部署管理规范模板与初始化能力
+- 项目类型：agent skill 工作区
+- 组织方式：本仓库为多个 skill 的集中权威源，各 skill 按根目录独立文件夹管理，README / TODO / CHANGELOG 等全局文档共享
 
 ## 语言约定
 
-- 与 Claude 沟通、代码注释、TODO、计划文档：中文
-- 代码标识符（变量/函数/类/包名）、文件名、目录名、Git 分支名：英文，禁止中文路径
+- skill 名、文件夹名、文件名、标识符：英文小写+中划线（如 `cc-agent-setup`），禁止中文路径
+- SKILL.md：正文中文；description（头部触发描述）中英双语，写在 1024 字符内
 - README 等对外文档：中英双语，先中文后英文
-- Git 提交信息：约定式英文描述 + 中文注解，如 `feat: add login validation (新增登录校验)`；类型限 feat / fix / docs / style / refactor / test / chore
 
-## 依赖与安装规范
+## skill 目录结构
 
-**分级规则：**
-- 项目级（默认）：项目代码用到的库，一律装进项目环境——Python 用 `uv add <包>`，Node 用 `npm install <包>`；禁止用 `pip install`、禁止 `npm install -g` 安装项目库
-- 用户级（例外，满足其一即可）：① 多个项目共用且版本不敏感；② 社区公认用户级安装的工具（uv、node、fnm、git 等）
-
-**用户级安装三步流程（必须完整执行）：**
-1. 安装前：醒目向用户声明——装什么、为什么用户级、安装到哪，确认后执行
-2. 留存凭证：安装包保存到 `d:\tools\installers\`；若无独立安装包（如脚本安装），导出安装引导（来源 URL、命令、版本号）存档到同一位置
-3. 安装后：醒目总结——所装版本、安装位置、安装包/引导的存档处
-
-**日常命令：**
-- Python：`uv add <包>` 加依赖、`uv run <脚本>` 运行；`.venv/` 不提交不手改；`uv.lock` 必须提交
-- Node：`npm install <包>` 加依赖；`node_modules/` 不提交；`package-lock.json` 必须提交
-
-## 目录结构（新文件落位法则）
-
-**第零问（优先）：项目所用框架/语言有惯例目录结构吗？**（如 Next.js 的 `app/`、Go 的 `cmd/`+`internal/`、Python src-layout、Java Maven 布局）有 → 跟随惯例；没有 → 走下方问法兜底。
+**标记说明**：✓ 已建；+ 项目特有；无标记 = 通用落位建议（未建）。
 
 ```
-├── src/          # 手写源代码
-├── tests/        # 自动化测试（JS 生态盛行就近放置 foo.test.ts，此时跟随生态惯例）
-├── docs/         # 设计文档、教程；docs/plans/ 放功能计划
-├── scripts/      # 构建/部署/运维等自动化脚本
-├── examples/     # 示例代码（库的使用演示）
-├── assets/       # 图片、字体等静态资源（框架有约定目录时跟随框架）
-├── tmp/          # 临时文件，随时可删（已 gitignore）
-├── dist/         # 构建产物（已 gitignore，可重新生成）
-└── 根目录        # 只放配置文件与 README / TODO / CHANGELOG 等全局文档
+├── build-knowledge-system/
+│   ├── SKILL.md          # 知识体系搭建与运转引导流程 ✓
+│   └── references/       # 搭建期/运转期方法 + 证据说明 ✓
+├── cc-agent-setup/
+│   ├── SKILL.md          # 双功能入口 ✓
+│   ├── references/       # 生成/整合/台账流程 ✓
+│   ├── scripts/          # 模板校验脚本 ✓
+│   └── templates/        # 4 份规范模板 ✓
+├── move-project-folder/
+│   ├── SKILL.md          # 移动/重命名项目文件夹流程 ✓
+│   └── scripts/          # 幂等执行器 + 体检医生（Python 标准库，uv run）✓
+├── skill-feedback/
+│   ├── SKILL.md          # skill 反馈归因与导出流程 ✓
+│   ├── references/       # 归因 / 改动安全 / 会话导出 ✓
+│   ├── scripts/          # 会话定位、截断、导出、校验（Python 标准库，uv run）✓
+│   └── skill-dev-config.md  # 空模板 ✓
+├── .claude/skills/skill-creator/  # 官方制作指南 ✓
+└── 根目录/
+    ├── CLAUDE.md         # 项目规范 ✓
+    ├── README.md         # 项目门面 ✓
+    ├── TODO.md           # 任务清单 ✓
+    ├── CHANGELOG.md      # 版本记录 ✓
+    ├── docs/             # 计划与研究文档 +（research/ 已建）
+    ├── .env.example      # 环境变量模板 ✓
+    └── .gitignore        # 忽略规则 ✓
 ```
 
-新文件落位前依次问：手写产品代码？→ `src/`；验证代码？→ `tests/`；自动化/运维脚本？→ `scripts/`；示例代码？→ `examples/`；静态资源？→ `assets/`；说明文档？→ `docs/`；过程产物或临时文件？→ `tmp/` 或 `dist/`。
+- 新 skill 落位：放仓库根目录独立文件夹（如 `cc-agent-setup/`）；需要在 skill-dev 内直接触发 `/命令` 的才放 `.claude/skills/`
+- 目录按需生长，不预建空目录；创建后在树中加 ✓，项目特有目录加 +
+- 渐进披露：SKILL.md 正文 ≤500 行；长资料移 `references/`，正文只写「何时读哪个文件」
 
-两条原则：
+（初始化后：给实际存在的目录/关键文件加 ✓；项目特有目录加 +；不为了填标记而预建目录）
+- 个人级部署副本：`~/.claude/skills/cc-agent-setup/`（不在本仓库内）
 
-- 禁止把文件散落在根目录
-- 目录按需生长：出现上述问法都答不上的真实需求时才新建目录，并登记到「项目产物说明」；不预建空目录
+## 依赖与脚本
 
-## Git 工作流
+- 本仓库为纯 markdown 文档仓库，零依赖零脚本；需要脚本时按需选 Python（`uv add <包>`）或 Node（`npm install <包>`），一律装项目级，禁止 `pip install`、禁止 `npm install -g`
+- 用户级安装三步流程：装前醒目声明并确认 → 凭证存 `D:\BaiduSyncdisk\software`（无独立安装包则导出来源 URL/命令/版本；**只在真正保存安装包时询问是否使用默认路径**）→ 装后醒目总结
 
-- 分支：每个功能/修复开独立分支，命名 `feat/<功能>`、`fix/<问题>`（英文小写中划线）；完成后合并回 main 并删除该分支
-- 提交：小步提交，每个提交只做一件事；提交前先格式化；格式见「语言约定」
-- 禁止提交：`.env`、`node_modules/`、`.venv/`、`tmp/`、`dist/`（.gitignore 已拦截，不得绕过）
+## 版本控制
 
-## 测试
+- Agent 只自动执行只读 git 命令；写操作仅在用户明确指示时执行
+- 任务收尾给出一组提交建议（涉及文件 + 提交信息，约定式英文 + 中文注解，类型限 feat / fix / docs / style / refactor / test / chore）；`.gitignore` 由 Agent 维护，禁止提交 `.env`、`node_modules/`、`.venv/`、`tmp/`、`dist/`
 
-- 关键功能（核心计算、数据处理、关键函数）必须配自动化测试，放 `tests/`
-- 改动核心逻辑后运行测试（`uv run pytest` / `npm test`）并如实报告结果；界面类改动可手动验证
+## 质量验收
 
-## 代码格式化
+- 创建/修改的流程与自动校验归 `/skill-creator`（见「流程归属」）；本仓库另要求触发测试：新开会话用 2~3 句中文自然语言实测能触发，且无关请求不误触发（设 disable-model-invocation 的 skill 用 `/命令` 手动触发验证）
 
-- Node 项目用 Prettier，Python 项目用 Ruff——作为**项目开发依赖**安装（`npm i -D prettier` / `uv add --dev ruff`），不装全局
-- 每次提交前对改动文件执行格式化
+## 文档与任务
+
+- `README.md`（双语）：项目简介 + **skill 索引表**（名称 / 用途 / 触发方式 / 部署位置），skill 变动后必须同步
+- `TODO.md`：三栏清单（待办 / 进行中 / 已完成）——开工前先读，完工后更新；未来才生效的规范（如待引入的工具）登记在此，不写入本文件
+- 复杂改动动手前：计划写到 `docs/plans/<主题>.md`（按需创建）
+- `CHANGELOG.md`：功能完成记一笔；版本号从 0.1.0 起——修 bug 最后一位 +1，新功能中间位 +1
 
 ## 敏感信息
 
-- API 密钥、密码等只放 `.env`（已 gitignore），代码通过环境变量读取；禁止写进代码、文档或提交记录
-- `.env.example` 与 `.env` 字段保持同步（只留键名和用途注释，不留真实值）
+- 密钥等只放 `.env`；禁止写进 skill、文档或分享内容
+- skill 会被复制、分享——部署或分享前检查内嵌内容不含密钥或隐私数据
 
-## 任务与版本
+## 交付与部署
 
-- `TODO.md`：三栏清单（待办 / 进行中 / 已完成）——开工前先读，完工后更新
-- 大功能动手前：计划写到 `docs/plans/<功能名>.md`
-- 功能完成后：`CHANGELOG.md` 记一笔；版本号从 0.1.0 起——修 bug 最后一位 +1，新功能中间位 +1，破坏性大改第一位 +1
+- 部署前**必须询问用户**：本次部署到个人级全局，还是某个项目的项目级？确认目标后再复制。
+- 个人级全局：`~/.claude/skills/<skill-name>/`（Windows：`C:\Users\<用户名>\.claude\skills\`），所有项目可用
+- 项目级：目标项目的 `.claude/skills/<skill-name>/`，仅该项目生效
+- skill 更新后重新部署时同样要先询问，**对任何项目都执行此询问**，不得默认直接复制到全局目录
+- 重新部署 `cc-agent-setup` 前，先合并目标副本 `references/project-registry.md` 的台账数据区，再复制；分享该 skill 前清空数据区（含个人绝对路径）
 
 ## 章节维护
 
-- 标注【一次性】的章节：执行完成后立即删除，并把结果写入「项目产物说明」，供后续开发识别使用
-- 其余章节为常驻规范，默认保留；开发中若发现规范与现实矛盾，停下提示用户裁决，不得静默违背或擅自修改
+- 常驻规范默认保留；开发中若发现规范与现实矛盾，停下提示用户裁决，不得静默违背或擅自修改
 
-## 日常工作流程
+## 流程归属
 
-1. 开工前：读「项目产物说明」和 `TODO.md`，明确当前任务
-2. 动手前：先简要说明计划；删除/覆盖/安装/联网的操作先向用户确认
-3. 完成后：运行验证（测试或启动程序），如实报告——失败就说失败
-4. 收尾：更新 `TODO.md`，小步提交
-
----
-
-## 【一次性】新项目初始化指令
-
-> 本章节由 Agent 执行一次；全部完成后删除本章节，并填写「项目产物说明」。
-
-1. 询问用户：项目名称、一句话目标、技术栈 → 填入「项目简介」
-2. `git init -b main`
-3. 生成 `.gitignore`，内容如下：
-
-```
-# 依赖与环境
-node_modules/
-.venv/
-__pycache__/
-# 产物与临时文件
-dist/
-build/
-tmp/
-.cache/
-# 敏感信息
-.env
-# 日志与系统文件
-*.log
-.DS_Store
-Thumbs.db
-desktop.ini
-```
-
-4. 生成 `README.md`（双语：项目名与简介、安装步骤、运行方法；先中文后英文）
-5. 生成 `TODO.md`（三栏：待办 / 进行中 / 已完成）
-6. 生成 `CHANGELOG.md`（标题 `# Changelog`，首条 `## [0.1.0] - 未发布`）
-7. 生成 `.env.example`（空模板，逐键注释用途）
-8. 创建目录 `src/`、`tests/`、`docs/plans/`，各放一个 `.gitkeep` 占位（`tmp/`、`dist/` 已被 gitignore，需要时再建）
-9. 按技术栈初始化：Node → `npm init -y` 且 `npm i -D prettier`；Python → `uv init` 且 `uv add --dev ruff pytest`（uv 未安装时先按「用户级安装三步流程」安装）
-10. 首次提交：`chore: init project (初始化项目)`
-11. 删除本章节，填写「项目产物说明」：列出已生成的全部文件与目录及各自用途
-
-## 项目产物说明
-
-（尚未初始化——初始化完成后由 Agent 填写：生成了哪些文件/目录、各自用途）
+- skill 的创建与修改：用 `/skill-creator`（本项目 `.claude/skills/skill-creator/`，含结构与校验指引）
+- 项目初始化与 CLAUDE.md 生成/整合：用 `/cc-agent-setup`
+- 本文件只定规范；skill 流程与本规范冲突时，以本规范为准
