@@ -57,7 +57,7 @@
 - 2026-11-04：`SKILL.md`、`learning-methods.md`、`obsidian-rules.md`、`README.md`、`CHANGELOG.md`、`TODO.md` 已按本计划修改；新增本文件。
 - `quick_validate.py` 通过；`SKILL.md` 136 行（≤500）；description 902 字符（≤1024）。
 - 动态验收（新会话手动 `/learn-fast` + 临时 vault）待执行，已登记在 `TODO.md` 0.17.0 验收项。
-- 部署未执行；按项目规范，部署前询问个人级/项目级，且保留目标端 `user-profile.md` / `vault-config.md`。
+- 2026-11-04 已部署个人级 `C:\Users\Admin\.claude\skills\learn-fast\`：复制 `SKILL.md` + `references/*`，保留目标端 `user-profile.md` / `vault-config.md`；部署副本 `quick_validate.py` 通过，文件哈希与源一致。
 
 ## 试跑发现与修正（2026-11-04）
 
