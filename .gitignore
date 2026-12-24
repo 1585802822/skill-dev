@@ -1,0 +1,23 @@
+# 临时与产物（干跑、构建输出）
+tmp/
+dist/
+node_modules/
+.venv/
+__pycache__/
+.playwright-mcp/
+# 敏感信息
+.env
+<<<<<<< HEAD
+=======
+# writing-preferences 个人数据（仓库只保留模板）
+writing-preferences/profile.md
+writing-preferences/inbox.md
+>>>>>>> writing-preferences
+# 日志与系统文件
+*.log
+.DS_Store
+# 原始素材（方法论文稿截图，本地保留，不入库）
+搭建知识体系/
+搭建知识体系2/
+学习/
+自我管理理论资料库/
