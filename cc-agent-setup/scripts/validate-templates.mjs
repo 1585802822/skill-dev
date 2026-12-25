@@ -96,7 +96,7 @@ for (const tmpl of actualTemplates) {
 
 // 5. 「按需生成 / 奥卡姆剃刀」静态检查
 function extractOneTimeSection(content) {
-  const match = content.match(/## 【一次性】新项目初始化指令\s*\n\n([\s\S]*?)\n## /);
+  const match = content.match(/## 【一次性】新项目初始化指令\s*\n\n([\s\S]*?)(?=\n## |$)/);
   return match ? match[1] : "";
 }
 
