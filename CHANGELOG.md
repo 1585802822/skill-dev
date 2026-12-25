@@ -1,7 +1,12 @@
 # Changelog
 
-<<<<<<< HEAD
-=======
+## [0.21.0] - 2026-12-25
+
+- 仓库转为**平台主干变体**：`main` 只保留公共环境（零 skill 目录），6 个 skill 分别迁至独立分支开发，分支即各 skill 权威源（README 索引表新增分支列）
+- 分支治理规则落地：公共环境只在 `main` 维护并向 skill 分支单向合并；skill 分支只改自身路径、对公共环境只读、不回合；改动前先查 `merge-base --is-ancestor`
+- 顺带解决旧 `main` 合并残留的多文件冲突标记（CLAUDE.md / README / TODO / CHANGELOG / .gitignore）
+- 旧历史完整归档于 `archive/pre-tidy/*`
+
 ## [0.20.0] - 2026-11-22
 
 - writing-preferences 新增语言风格层：`styles/` 下通俗（popular）/ 口语化（casual）/ 科普（popsci）三个风格文件，各含 `style-def`（定义与默认规则包，skill 维护）与 `style-tuning`（个人调权，重新部署时保留）双区
@@ -10,7 +15,6 @@
 - SKILL.md 新增「风格」节与映射表、apply 加风格识别、show 加风格列表；`references/profile-system.md` 新增 §11 风格机制
 - 全局 `CLAUDE.md` 指针加入 styles/ 读取；README 索引同步；已部署个人级，动态验收待执行
 
->>>>>>> writing-preferences
 ## [0.19.0] - 2026-11-09
 
 - learn-fast 教学思路改版（理论优先 + 布鲁姆分类内部路由；设计经 3 方案 × 3 评审工作流裁决，计划见 `docs/plans/learn-fast-theory-first.md`）：
@@ -23,10 +27,7 @@
   - 操作型默认给最小任务（第一动作 + 可观察验收），练习.md 退役并入讲义；用户做完拿来按验收标准帮看，不打分
   - description / README / learning-methods / obsidian-rules / evidence 同步；类型表保留为「找理论入口」路由，与四类知识「定教法」分工并各带定位语
   - 退化路径观察点：若实践中判型频繁被跳过/判不准 → 退化为只留四类教法表、深度目标并进生成门一句（已登记 TODO）
-<<<<<<< HEAD
-=======
   - 已部署个人级为 `learn-fast-v2`，与旧版 `learn-fast`（0.17.0 生成性核心版）共存供对照试用；部署副本头部 name/description 与命令名随文件夹名适配（静态校验通过，动态验收待执行）
->>>>>>> writing-preferences
 
 ## [0.18.0] - 2026-11-06
 

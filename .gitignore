@@ -7,12 +7,9 @@ __pycache__/
 .playwright-mcp/
 # 敏感信息
 .env
-<<<<<<< HEAD
-=======
 # writing-preferences 个人数据（仓库只保留模板）
 writing-preferences/profile.md
 writing-preferences/inbox.md
->>>>>>> writing-preferences
 # 日志与系统文件
 *.log
 .DS_Store
